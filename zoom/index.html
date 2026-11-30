@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#2F4B38">
+  <title>Invitación por Zoom · Boda Freddy &amp; Priscila (26 Feb 2027)</title>
+  <meta name="description" content="Acompáñanos a distancia por Zoom al discurso bíblico de nuestra boda el viernes 26 de febrero de 2027 a las 4:00 p. m. (hora de Ecuador).">
+  <meta property="og:title" content="Boda Freddy &amp; Priscila · Transmisión por Zoom">
+  <meta property="og:description" content="Aunque estemos lejos, queremos que seas parte de nuestro discurso bíblico por Zoom · Viernes 26 de febrero de 2027.">
+  <meta property="og:image" content="../galeria_medios/fotos/portada.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- Sobre Digital Interactivo (Versión Zoom) -->
+  <div id="envelope-screen" class="envelope-screen" role="dialog" aria-label="Abrir invitación por Zoom">
+    <div class="env-sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="env-kicker">💻 Invitación Especial por Zoom</div>
+    <div class="env-box" id="env-box">
+      <div class="env-body"></div>
+      <div class="env-letter">
+        <small>Acompáñanos a distancia</small>
+        <strong>Freddy &amp; Priscila</strong>
+        <span>26 · Febrero · 2027</span>
+      </div>
+      <div class="env-flap"></div>
+      <div class="env-seal">F &amp; P</div>
+    </div>
+    <button type="button" class="env-open-btn" id="btn-open-env">💌 Abrir Invitación Zoom</button>
+    <p class="env-sub">“Una cuerda triple no se rompe fácilmente” · Eclesiastés 4:12</p>
+  </div>
+
+  <!-- Control flotante de música instrumental suave -->
+  <button type="button" id="btn-audio-toggle" class="floating-audio" aria-label="Activar o pausar música suave">
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="aud-lbl">Música suave</span>
+  </button>
+
+  <main class="page">
+
+    <!-- 1. PORTADA CINEMATOGRÁFICA (SOLO ZOOM — SIN UBICACIONES FÍSICAS) -->
+    <header class="hero">
+      <div class="hero-tag">💻 Transmisión en Vivo · Discurso Bíblico</div>
+      <div class="hero-portrait-wrap">
+        <img class="hero-portrait" src="../galeria_medios/fotos/portada.jpg" alt="Freddy y Priscila">
+      </div>
+      <h1 class="hero-names">Freddy <span>&amp;</span> Priscila</h1>
+      <p class="hero-date">Viernes 26 · Febrero · 2027 · 4:00 p. m. (Ecuador)</p>
+      <div id="local-time-pill" class="hero-local-time" hidden></div>
+
+      <div class="hero-mothers">
+        Con el amor y apoyo de nuestras queridas madres:<br>
+        <strong>María Peñafiel</strong> &nbsp;·&nbsp; <strong>Lucrecia Cajamarca</strong>
+      </div>
+
+      <blockquote class="hero-verse">
+        “Una cuerda triple no se rompe fácilmente.”
+        <cite>— Eclesiastés 4:12</cite>
+      </blockquote>
+
+      <div class="countdown" aria-label="Cuenta regresiva para el discurso bíblico">
+        <div class="cd-box"><span class="cd-num" id="cd-days">--</span><span class="cd-lbl">Días</span></div>
+        <div class="cd-box"><span class="cd-num" id="cd-hours">--</span><span class="cd-lbl">Horas</span></div>
+        <div class="cd-box"><span class="cd-num" id="cd-mins">--</span><span class="cd-lbl">Minutos</span></div>
+        <div class="cd-box"><span class="cd-num" id="cd-secs">--</span><span class="cd-lbl">Segundos</span></div>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#zoom-acceso">💻 Acceso a Zoom</a>
+        <a class="btn btn-light" href="#confirmar">✅ Confirmar conexión</a>
+        <a class="btn btn-light" data-gcal href="#" target="_blank" rel="noopener">📅 Google Calendar</a>
+        <button type="button" class="btn btn-light" data-ics>⬇️ Guardar fecha</button>
+      </div>
+    </header>
+
+    <!-- 2. TARJETA DE ACCESO A ZOOM (DISCURSO BÍBLICO) -->
+    <section class="section" id="zoom-acceso">
+      <div class="sec-head">
+        <span class="sec-eyebrow">📖 Ceremonia a Distancia</span>
+        <h2 class="sec-title">Discurso Bíblico por Zoom</h2>
+        <p class="sec-sub">Aunque la distancia nos separe físicamente, para nosotros es una gran alegría que nos acompañen en este momento tan especial delante de Jehová.</p>
+      </div>
+
+      <div class="card zoom-card">
+        <div style="font-size:2.2rem;margin-bottom:6px;">💻</div>
+        <h3 style="font-family:var(--font-display);font-size:1.65rem;color:var(--sage-900);">Discurso de Boda en Vivo</h3>
+        <p style="color:var(--text-muted);font-size:0.92rem;margin-top:4px;">
+          <strong>Viernes 26 de febrero de 2027</strong> · <strong>4:00 p. m.</strong> (hora de Ecuador, UTC-5)<br>
+          Orador: <strong>Hermano Luis Carangui</strong>
+        </p>
+
+        <div id="zoom-access-mount"></div>
+
+        <div class="zoom-tips">
+          <strong style="color:var(--sage-900);">🕊️ Recomendaciones para disfrutar la transmisión (1 Cor. 14:40):</strong>
+          <div>• Conéctate unos <strong>10 minutos antes</strong> (3:50 p. m. Ecuador) para probar tu audio.</div>
+          <div>• Mantén tu <strong>micrófono silenciado</strong> durante el discurso bíblico y las oraciones.</div>
+          <div>• Al finalizar el discurso habrá un momento breve para saludarnos por cámara si lo deseas.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FOTOS Y VIDEO -->
+    <section class="section" id="galeria">
+      <div class="sec-head">
+        <span class="sec-eyebrow">📸 Nuestros Recuerdos</span>
+        <h2 class="sec-title">Fotos y Video</h2>
+        <p class="sec-sub">Queremos compartir contigo nuestra alegría. Toca cualquier foto para ampliarla.</p>
+      </div>
+
+      <div id="gallery-grid" class="gallery-grid"></div>
+      <div id="video-mount" class="video-card"></div>
+    </section>
+
+    <!-- 4. DETALLE ECONÓMICO / APOYO DESDE LEJOS -->
+    <section class="section" id="detalle">
+      <div class="card gift-card">
+        <span class="sec-eyebrow">💐 Un Detalle con Cariño · 2 Cor. 9:7</span>
+        <h2 class="sec-title" style="margin:4px 0 12px;">Tu Cariño y Oraciones Son Nuestro Mayor Regalo</h2>
+        <p class="gift-quote">
+          “Nuestro mayor regalo es contar con su cariño, sus oraciones y su compañía a la distancia en este día tan especial para honrar a Jehová. Si además desean tener un detalle económico con nosotros al iniciar nuestro hogar, agradecemos de todo corazón cualquier muestra de generosidad.”
+        </p>
+        <button type="button" class="btn btn-outline" id="btn-toggle-bank">💳 Ver datos para transferencia</button>
+
+        <div id="bank-panel" class="bank-panel" hidden>
+          <div class="bank-row"><span>Banco</span><strong>Banco Pichincha (Ecuador)</strong></div>
+          <div class="bank-row"><span>Tipo de cuenta</span><strong>Cuenta de Ahorros</strong></div>
+          <div class="bank-row">
+            <span>Número de cuenta</span>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <strong>2210811947</strong>
+              <button type="button" class="copy-mini" data-copy="2210811947" data-copy-label="Número de cuenta">Copiar</button>
+            </div>
+          </div>
+          <div class="bank-row"><span>Titular</span><strong>Freddy Giovanny Peñafiel Contreras</strong></div>
+          <div class="bank-row">
+            <span>Cédula</span>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <strong>0302886403</strong>
+              <button type="button" class="copy-mini" data-copy="0302886403" data-copy-label="Cédula">Copiar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CONFIRMAR CONEXIÓN Y ENVIAR BUENOS DESEOS -->
+    <section class="section" id="confirmar">
+      <div class="sec-head">
+        <span class="sec-eyebrow">💌 Buenos Deseos y Confirmación</span>
+        <h2 class="sec-title">¿Nos Acompañas por Zoom?</h2>
+        <p class="sec-sub">Cuéntanos si podrás conectarte para el discurso bíblico y déjanos un mensajito bonito que llegará directo al WhatsApp de Freddy.</p>
+      </div>
+
+      <div class="card rsvp-card">
+        <form id="rsvp-form" novalidate>
+          <div class="rsvp-choices">
+            <label class="rsvp-opt">
+              <input type="radio" name="response" value="si" checked>
+              <span><strong style="font-size:1.15rem;">💻</strong>¡Sí, me conectaré por Zoom!</span>
+            </label>
+            <label class="rsvp-opt opt-no">
+              <input type="radio" name="response" value="no">
+              <span><strong style="font-size:1.15rem;">💌</strong>No podré conectarme</span>
+            </label>
+          </div>
+
+          <div class="form-row-2">
+            <label class="field">
+              <span>Tu nombre completo / Familia *</span>
+              <input name="full_name" required placeholder="Ej. Familia Contreras">
+            </label>
+            <label class="field">
+              <span>¿Desde qué ciudad o país nos acompañas?</span>
+              <input name="city" placeholder="Ej. Cuenca, Quito, Nueva York, Madrid…">
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Tu teléfono / WhatsApp (opcional)</span>
+            <input name="phone" type="tel" placeholder="Ej. +593 99...">
+          </label>
+
+          <label class="field">
+            <span>Déjanos tus buenos deseos o un texto bíblico</span>
+            <textarea name="message" rows="3" placeholder="Ej. ¡Muchas felicidades! Que Jehová guíe siempre su hogar."></textarea>
+          </label>
+
+          <button type="submit" class="btn btn-sage" style="width:100%;">📲 Enviar confirmación por WhatsApp</button>
+        </form>
+
+        <div id="rsvp-result" hidden></div>
+      </div>
+    </section>
+
+    <footer class="site-foot">
+      <blockquote>“Ya sea que coman o beban o hagan cualquier otra cosa, háganlo todo para la gloria de Dios.”</blockquote>
+      <p><strong>1 Corintios 10:31</strong> · Con amor desde Ecuador, Freddy &amp; Priscila</p>
+    </footer>
+  </main>
+
+  <!-- Lightbox de fotos -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-label="Vista ampliada de foto">
+    <button type="button" id="lb-close" class="lightbox-close" aria-label="Cerrar">✕</button>
+    <img id="lb-img" src="" alt="">
+    <p id="lb-cap"></p>
+  </div>
+
+  <script type="module">
+    import { bootInvitation } from '../js/invitation.js';
+    bootInvitation({ mode: 'zoom', basePath: '../' });
+  </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# Archivos de impresión física local (se quedan en tu PC; no hacen falta en el sitio web público)
+invitaciones_fisicas/*.html
+invitaciones_fisicas/*.pdf
+invitaciones_fisicas/*.py
+invitaciones_fisicas/qr_invitacion_presencial.png
+
+# Archivos temporales del sistema
+.DS_Store
+Thumbs.db
+desktop.ini

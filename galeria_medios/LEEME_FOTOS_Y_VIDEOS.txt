@@ -1,0 +1,20 @@
+=======================================================================
+  CARPETA DE FOTOS Y VIDEOS — INVITACIONES WEB FREDDY & PRISCILA
+=======================================================================
+
+Aquí puedes guardar todas las fotos nuevas y el video de pareja para
+que aparezcan automáticamente en AMBAS páginas web (Presencial y Zoom):
+
+1. FOTOS:
+   - Coloca tus nuevas fotos (.jpg o .png) dentro de:
+       galeria_medios\fotos\
+   - La foto principal actual es: portada.jpg
+
+2. VIDEO:
+   - Coloca tu video (.mp4) dentro de:
+       galeria_medios\videos\
+   - O guarda el enlace de YouTube si prefieres subirlo a YouTube como
+     "Oculto / No listado" (carga mucho más rápido en celulares).
+
+Cuando ya pongas las fotos o el video aquí, solo avísame y los conecto
+en js/config.js y publico la actualización al instante en ambas webs.
