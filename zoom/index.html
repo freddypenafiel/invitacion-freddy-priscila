@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#2F4B38">
   <title>Invitación por Zoom · Boda Freddy &amp; Priscila (26 Feb 2027)</title>
-  <meta name="description" content="Acompáñanos a distancia por Zoom al discurso bíblico de nuestra boda el viernes 26 de febrero de 2027 a las 4:00 p. m. (hora de Ecuador).">
+  <meta name="description" content="Acompáñanos a distancia por Zoom al Consejo Bíblico de nuestra boda el viernes 26 de febrero de 2027 a las 4:00 p. m. (hora de Ecuador).">
   <meta property="og:title" content="Boda Freddy &amp; Priscila · Transmisión por Zoom">
-  <meta property="og:description" content="Aunque estemos lejos, queremos que seas parte de nuestro discurso bíblico por Zoom · Viernes 26 de febrero de 2027.">
+  <meta property="og:description" content="Acompáñanos a nuestro Consejo Bíblico de Boda por Zoom · Viernes 26 de febrero de 2027 · 4:00 p. m. (Ecuador).">
   <meta property="og:image" content="../galeria_medios/fotos/portada.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,17 +34,24 @@
     <p class="env-sub">“Una cuerda triple no se rompe fácilmente” · Eclesiastés 4:12</p>
   </div>
 
-  <!-- Control flotante de música instrumental suave -->
-  <button type="button" id="btn-audio-toggle" class="floating-audio" aria-label="Activar o pausar música suave">
-    <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
-    <span class="aud-lbl">Música suave</span>
-  </button>
+  <!-- Control flotante de música (Cántico 132 · Ahora ya somos uno) con volumen -->
+  <aside class="audio-dock" aria-label="Control de música de fondo">
+    <button type="button" id="btn-audio-toggle" class="audio-toggle-btn" aria-label="Reproducir o pausar Cántico 132">
+      <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="aud-lbl">Escuchar</span>
+    </button>
+    <span class="audio-sep" aria-hidden="true"></span>
+    <div class="audio-vol-wrap">
+      <button type="button" id="btn-audio-mute" class="audio-mute-btn" aria-label="Silenciar">🔊</button>
+      <input type="range" id="audio-volume" class="audio-slider" min="0" max="100" value="92" aria-label="Volumen de la música">
+    </div>
+  </aside>
 
   <main class="page">
 
     <!-- 1. PORTADA CINEMATOGRÁFICA (SOLO ZOOM — SIN UBICACIONES FÍSICAS) -->
     <header class="hero">
-      <div class="hero-tag">💻 Transmisión en Vivo · Discurso Bíblico</div>
+      <div class="hero-tag">💻 Transmisión en Vivo · Consejo Bíblico de Boda</div>
       <div class="hero-portrait-wrap">
         <img class="hero-portrait" src="../galeria_medios/fotos/portada.jpg" alt="Freddy y Priscila">
       </div>
@@ -62,7 +69,7 @@
         <cite>— Eclesiastés 4:12</cite>
       </blockquote>
 
-      <div class="countdown" aria-label="Cuenta regresiva para el discurso bíblico">
+      <div class="countdown" aria-label="Cuenta regresiva para el Consejo Bíblico de Boda">
         <div class="cd-box"><span class="cd-num" id="cd-days">--</span><span class="cd-lbl">Días</span></div>
         <div class="cd-box"><span class="cd-num" id="cd-hours">--</span><span class="cd-lbl">Horas</span></div>
         <div class="cd-box"><span class="cd-num" id="cd-mins">--</span><span class="cd-lbl">Minutos</span></div>
@@ -70,53 +77,108 @@
       </div>
 
       <div class="hero-actions">
-        <a class="btn btn-gold" href="#zoom-acceso">💻 Acceso a Zoom</a>
-        <a class="btn btn-light" href="#confirmar">✅ Confirmar conexión</a>
+        <a class="btn btn-gold" href="#zoom-acceso">💻 Datos de Zoom</a>
+        <a class="btn btn-light" href="#programa-zoom">🕒 Programa</a>
         <a class="btn btn-light" data-gcal href="#" target="_blank" rel="noopener">📅 Google Calendar</a>
         <button type="button" class="btn btn-light" data-ics>⬇️ Guardar fecha</button>
       </div>
     </header>
 
-    <!-- 2. TARJETA DE ACCESO A ZOOM (DISCURSO BÍBLICO) -->
+    <!-- Navegación rápida sticky -->
+    <nav class="quick-nav" aria-label="Accesos rápidos de la invitación por Zoom">
+      <a class="qnav-cta" href="#zoom-acceso">💻 Acceso Zoom</a>
+      <a href="#programa-zoom">🕒 Programa</a>
+      <a href="#galeria">📸 Fotos</a>
+      <a href="#detalle">💐 Detalle</a>
+    </nav>
+
+    <!-- 2. TARJETA DE ACCESO A ZOOM (CONSEJO BÍBLICO DE BODA) -->
     <section class="section" id="zoom-acceso">
       <div class="sec-head">
         <span class="sec-eyebrow">📖 Ceremonia a Distancia</span>
-        <h2 class="sec-title">Discurso Bíblico por Zoom</h2>
+        <h2 class="sec-title">Consejo Bíblico de Boda por Zoom</h2>
         <p class="sec-sub">Aunque la distancia nos separe físicamente, para nosotros es una gran alegría que nos acompañen en este momento tan especial delante de Jehová.</p>
       </div>
 
       <div class="card zoom-card">
         <div style="font-size:2.2rem;margin-bottom:6px;">💻</div>
-        <h3 style="font-family:var(--font-display);font-size:1.65rem;color:var(--sage-900);">Discurso de Boda en Vivo</h3>
-        <p style="color:var(--text-muted);font-size:0.92rem;margin-top:4px;">
+        <h3 style="font-family:var(--font-display);font-size:1.65rem;color:var(--sage-900);">Transmisión en Vivo</h3>
+        <p style="color:var(--text-muted);font-size:0.94rem;margin-top:4px;">
           <strong>Viernes 26 de febrero de 2027</strong> · <strong>4:00 p. m.</strong> (hora de Ecuador, UTC-5)<br>
-          Orador: <strong>Hermano Luis Carangui</strong>
+          Presidencia: <strong>Hno. Max Ciobotaru</strong> &nbsp;·&nbsp; Orador: <strong>Hno. Luis Carangui</strong>
         </p>
 
         <div id="zoom-access-mount"></div>
 
+        <div class="zoom-no-rsvp">
+          💚 <strong>No necesitas confirmar asistencia:</strong> la transmisión por Zoom tiene espacio para todos. ¡Solo guarda el enlace y acompáñanos con tu familia!
+        </div>
+
         <div class="zoom-tips">
           <strong style="color:var(--sage-900);">🕊️ Recomendaciones para disfrutar la transmisión (1 Cor. 14:40):</strong>
-          <div>• Conéctate unos <strong>10 minutos antes</strong> (3:50 p. m. Ecuador) para probar tu audio.</div>
-          <div>• Mantén tu <strong>micrófono silenciado</strong> durante el discurso bíblico y las oraciones.</div>
-          <div>• Al finalizar el discurso habrá un momento breve para saludarnos por cámara si lo deseas.</div>
+          <div>• Conéctate unos <strong>15 minutos antes</strong> (3:45 p. m. Ecuador) para probar tu audio con tranquilidad.</div>
+          <div>• Mantén tu <strong>micrófono silenciado</strong> durante el Consejo Bíblico de Boda y la oración final.</div>
+          <div>• Al concluir el programa habrá un momento breve para saludarnos por cámara si lo deseas.</div>
         </div>
       </div>
     </section>
 
-    <!-- 3. FOTOS Y VIDEO -->
+    <!-- 3. PROGRAMA DE LA TRANSMISIÓN (SOLO CEREMONIA) -->
+    <section class="section" id="programa-zoom">
+      <div class="sec-head">
+        <span class="sec-eyebrow">🕒 Horario (Hora de Ecuador · UTC-5)</span>
+        <h2 class="sec-title">Programa del Consejo Bíblico</h2>
+        <p class="sec-sub">“Háganlo todo de forma digna y ordenada.” — 1 Corintios 14:40</p>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <span class="tl-dot"></span>
+          <span class="tl-time">3:45 p. m.</span>
+          <div class="tl-info">
+            <strong>Ingreso a la Sala de Zoom</strong>
+            <small>Conéctate con anticipación para verificar tu conexión y sonido.</small>
+          </div>
+        </div>
+        <div class="tl-item">
+          <span class="tl-dot"></span>
+          <span class="tl-time">4:00 p. m.</span>
+          <div class="tl-info">
+            <strong>Bienvenida y Presidencia</strong>
+            <small>Inicio puntual a cargo del <strong>Hno. Max Ciobotaru</strong>.</small>
+          </div>
+        </div>
+        <div class="tl-item">
+          <span class="tl-dot"></span>
+          <span class="tl-time">4:05 p. m.</span>
+          <div class="tl-info">
+            <strong>Consejo Bíblico de Boda</strong>
+            <small>Presentado por el <strong>Hno. Luis Carangui</strong>.</small>
+          </div>
+        </div>
+        <div class="tl-item">
+          <span class="tl-dot"></span>
+          <span class="tl-time">4:35 p. m.</span>
+          <div class="tl-info">
+            <strong>Oración Final y Conclusión</strong>
+            <small>Oración a cargo del <strong>Hno. Luis Carangui</strong> y palabras finales por el <strong>Hno. Max Ciobotaru</strong>.</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. NUESTRAS FOTOS (SIN VIDEO PRE-BODA) -->
     <section class="section" id="galeria">
       <div class="sec-head">
         <span class="sec-eyebrow">📸 Nuestros Recuerdos</span>
-        <h2 class="sec-title">Fotos y Video</h2>
-        <p class="sec-sub">Queremos compartir contigo nuestra alegría. Toca cualquier foto para ampliarla.</p>
+        <h2 class="sec-title">Nuestras Fotos</h2>
+        <p class="sec-sub">Queremos compartir contigo nuestra alegría. Toca la foto para ampliarla.</p>
       </div>
 
       <div id="gallery-grid" class="gallery-grid"></div>
-      <div id="video-mount" class="video-card"></div>
     </section>
 
-    <!-- 4. DETALLE ECONÓMICO / APOYO DESDE LEJOS -->
+    <!-- 5. DETALLE ECONÓMICO / APOYO DESDE LEJOS -->
     <section class="section" id="detalle">
       <div class="card gift-card">
         <span class="sec-eyebrow">💐 Un Detalle con Cariño · 2 Cor. 9:7</span>
@@ -131,7 +193,7 @@
           <div class="bank-row"><span>Tipo de cuenta</span><strong>Cuenta de Ahorros</strong></div>
           <div class="bank-row">
             <span>Número de cuenta</span>
-            <div style="display:flex;align-items:center;gap:8px;">
+            <div class="bank-val-copy">
               <strong>2210811947</strong>
               <button type="button" class="copy-mini" data-copy="2210811947" data-copy-label="Número de cuenta">Copiar</button>
             </div>
@@ -139,61 +201,12 @@
           <div class="bank-row"><span>Titular</span><strong>Freddy Giovanny Peñafiel Contreras</strong></div>
           <div class="bank-row">
             <span>Cédula</span>
-            <div style="display:flex;align-items:center;gap:8px;">
+            <div class="bank-val-copy">
               <strong>0302886403</strong>
               <button type="button" class="copy-mini" data-copy="0302886403" data-copy-label="Cédula">Copiar</button>
             </div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- 5. CONFIRMAR CONEXIÓN Y ENVIAR BUENOS DESEOS -->
-    <section class="section" id="confirmar">
-      <div class="sec-head">
-        <span class="sec-eyebrow">💌 Buenos Deseos y Confirmación</span>
-        <h2 class="sec-title">¿Nos Acompañas por Zoom?</h2>
-        <p class="sec-sub">Cuéntanos si podrás conectarte para el discurso bíblico y déjanos un mensajito bonito que llegará directo al WhatsApp de Freddy.</p>
-      </div>
-
-      <div class="card rsvp-card">
-        <form id="rsvp-form" novalidate>
-          <div class="rsvp-choices">
-            <label class="rsvp-opt">
-              <input type="radio" name="response" value="si" checked>
-              <span><strong style="font-size:1.15rem;">💻</strong>¡Sí, me conectaré por Zoom!</span>
-            </label>
-            <label class="rsvp-opt opt-no">
-              <input type="radio" name="response" value="no">
-              <span><strong style="font-size:1.15rem;">💌</strong>No podré conectarme</span>
-            </label>
-          </div>
-
-          <div class="form-row-2">
-            <label class="field">
-              <span>Tu nombre completo / Familia *</span>
-              <input name="full_name" required placeholder="Ej. Familia Contreras">
-            </label>
-            <label class="field">
-              <span>¿Desde qué ciudad o país nos acompañas?</span>
-              <input name="city" placeholder="Ej. Cuenca, Quito, Nueva York, Madrid…">
-            </label>
-          </div>
-
-          <label class="field">
-            <span>Tu teléfono / WhatsApp (opcional)</span>
-            <input name="phone" type="tel" placeholder="Ej. +593 99...">
-          </label>
-
-          <label class="field">
-            <span>Déjanos tus buenos deseos o un texto bíblico</span>
-            <textarea name="message" rows="3" placeholder="Ej. ¡Muchas felicidades! Que Jehová guíe siempre su hogar."></textarea>
-          </label>
-
-          <button type="submit" class="btn btn-sage" style="width:100%;">📲 Enviar confirmación por WhatsApp</button>
-        </form>
-
-        <div id="rsvp-result" hidden></div>
       </div>
     </section>
 
