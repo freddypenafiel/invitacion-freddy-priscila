@@ -1,6 +1,6 @@
 # Invitaciones Digitales — Boda Freddy & Priscila
 
-> *“Una cuerda triple no se rompe fácilmente.”* — Eclesiastés 4:12
+> *“Ponme como un sello sobre tu corazón, como un sello sobre tu brazo…”* — El Cantar de los Cantares 8:6
 
 Proyecto independiente para las invitaciones digitales y físicas de la boda de **Freddy Peñafiel y Priscila Dumancela** (Viernes 26 de febrero de 2027 · Azogues, Ecuador).
 
@@ -9,8 +9,8 @@ Proyecto independiente para las invitaciones digitales y físicas de la boda de 
 - **Invitación Solo Zoom (familia y amigos a distancia):** https://freddypenafiel.github.io/invitacion-freddy-priscila/zoom/
 
 ## Contenido
-- `index.html` — Invitación web **Presencial** con foto del Salón del Reino y de Quinta Casa de Piedra, música de fondo real (`Cántico 132 · Ahora ya somos uno`) con control de volumen, itinerario completo, mapas, galería, datos bancarios y confirmación directa a WhatsApp (`0998 952 547`).
-- `zoom/index.html` — Invitación web **Solo Zoom** (ID `973 533 2006` · Código `999888`, hora local automática, programa del Consejo Bíblico de Boda, sin direcciones físicas ni confirmación requerida).
-- `galeria_medios/fotos/` y `galeria_medios/audio/` — Fotos y canción de fondo (`sjjm_S_132.mp3`).
+- `index.html` — Invitación web editorial **Presencial** con portada completa (*Cantares 8:6*), reproductor integrado de `Cántico 132 · Ahora ya somos uno` con volumen, transiciones animadas al bajar, collage Polaroid, calendario de febrero 2027 animado, fotos del Salón del Reino y Quinta Casa de Piedra, itinerario limpio (sin nombres internos), vestimenta, banco y sobre de confirmación directa a WhatsApp (`0998 952 547`).
+- `zoom/index.html` — Invitación web editorial **Solo Zoom** (ID `973 533 2006` · Código `999888`, hora local automática, programa del Consejo Bíblico sin nombres internos, sin direcciones físicas ni confirmación requerida).
+- `galeria_medios/` — Fotos, ornamentos botánicos verde oliva y audio de fondo (`sjjm_S_132.mp3`).
 - `js/config.js` — Configuración central compartida por ambas webs.
-- `invitaciones_fisicas/` (solo local en tu PC) — Los 3 modelos actualizados en PDF formato **Carta** listos para imprimir en casa.
+- `invitaciones_fisicas/` (solo local en tu PC) — Modelos imprimibles en hoja Carta (incluye el modelo de 5 tarjetas con lazo en **Verde Oliva**).

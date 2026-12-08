@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#2F4B38">
+  <meta name="theme-color" content="#2C3A1E">
   <title>Invitación de Boda · Freddy &amp; Priscila (26 Feb 2027)</title>
   <meta name="description" content="Nos alegra invitarte a nuestra boda el viernes 26 de febrero de 2027. Consejo Bíblico de Boda en el Salón del Reino y recepción en Quinta Casa de Piedra.">
   <meta property="og:title" content="Boda de Freddy &amp; Priscila · 26 de Febrero de 2027">
-  <meta property="og:description" content="Acompáñanos a celebrar nuestra unión: Consejo Bíblico de Boda en el Salón del Reino y recepción en Quinta Casa de Piedra.">
+  <meta property="og:description" content="“Ponme como un sello sobre tu corazón…” — El Cantar de los Cantares 8:6. Acompáñanos este viernes 26 de febrero de 2027.">
   <meta property="og:image" content="galeria_medios/fotos/portada.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,10 +16,15 @@
 </head>
 <body>
 
-  <!-- Sobre Digital Interactivo -->
+  <!-- Barra dorada de progreso al bajar -->
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Sobre Digital de Apertura (con foto de fondo y sello dorado 3D) -->
   <div id="envelope-screen" class="envelope-screen" role="dialog" aria-label="Abrir invitación de boda">
+    <div class="env-backdrop" style="background-image:url('./galeria_medios/fotos/portada.jpg');" aria-hidden="true"></div>
     <div class="env-sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="env-kicker">🌿 Tienes una invitación especial</div>
+    <div class="env-script-head">Freddy &amp; Priscila</div>
+    <div class="env-kicker">🌿 Toca el sobre para abrir</div>
     <div class="env-box" id="env-box">
       <div class="env-body"></div>
       <div class="env-letter">
@@ -28,14 +33,14 @@
         <span>26 · Febrero · 2027</span>
       </div>
       <div class="env-flap"></div>
-      <div class="env-seal">F &amp; P</div>
+      <div class="wax-seal env-seal-pos">F &amp; P</div>
     </div>
     <button type="button" class="env-open-btn" id="btn-open-env">💌 Abrir Invitación</button>
-    <p class="env-sub">“Una cuerda triple no se rompe fácilmente” · Eclesiastés 4:12</p>
+    <p class="env-sub">“Ponme como un sello sobre tu corazón” · Cantares 8:6</p>
   </div>
 
-  <!-- Control flotante de música (Cántico 132 · Ahora ya somos uno) con volumen -->
-  <aside class="audio-dock" aria-label="Control de música de fondo">
+  <!-- Control flotante compacto de música (visible al bajar) -->
+  <aside id="audio-dock" class="audio-dock dock-compact-hide" aria-label="Control flotante de música">
     <button type="button" id="btn-audio-toggle" class="audio-toggle-btn" aria-label="Reproducir o pausar Cántico 132">
       <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
       <span class="aud-lbl">Escuchar</span>
@@ -47,362 +52,507 @@
     </div>
   </aside>
 
-  <main class="page">
+  <div class="site-shell">
 
-    <!-- 1. PORTADA CINEMATOGRÁFICA -->
-    <header class="hero">
-      <div class="hero-tag">🌿 ¡Nos Casamos! · Invitación Presencial</div>
-      <div class="hero-portrait-wrap">
-        <img class="hero-portrait" src="./galeria_medios/fotos/portada.jpg" alt="Freddy y Priscila">
-      </div>
-      <h1 class="hero-names">Freddy <span>&amp;</span> Priscila</h1>
-      <p class="hero-date">Viernes 26 · Febrero · 2027</p>
-
-      <div class="hero-mothers">
-        Con el amor y apoyo de nuestras queridas madres:<br>
-        <strong>María Peñafiel</strong> &nbsp;·&nbsp; <strong>Lucrecia Cajamarca</strong>
+    <!-- 1. PORTADA FULL-BLEED CINEMATOGRÁFICA (FOTO COMPLETA + CANTARES 8:6 + MÚSICA) -->
+    <header class="hero-cover">
+      <div class="hero-photo-stage">
+        <img class="hero-photo-bg" src="./galeria_medios/fotos/portada.jpg" alt="Freddy y Priscila">
+        <div class="hero-gradient" aria-hidden="true"></div>
+        <div class="hero-top-tag">🌿 ¡Nos Casamos! · Invitación Presencial</div>
       </div>
 
-      <blockquote class="hero-verse">
-        “Una cuerda triple no se rompe fácilmente.”
-        <cite>— Eclesiastés 4:12</cite>
-      </blockquote>
+      <div class="hero-content">
+        <h1 class="hero-script-names">Freddy <span>&amp;</span> Priscila</h1>
 
-      <div class="countdown" aria-label="Cuenta regresiva para la boda">
-        <div class="cd-box"><span class="cd-num" id="cd-days">--</span><span class="cd-lbl">Días</span></div>
-        <div class="cd-box"><span class="cd-num" id="cd-hours">--</span><span class="cd-lbl">Horas</span></div>
-        <div class="cd-box"><span class="cd-num" id="cd-mins">--</span><span class="cd-lbl">Minutos</span></div>
-        <div class="cd-box"><span class="cd-num" id="cd-secs">--</span><span class="cd-lbl">Segundos</span></div>
-      </div>
+        <div class="hero-date-strip" aria-label="26 de febrero de 2027">
+          <span class="hd-side">FEB</span>
+          <span class="hd-day">26</span>
+          <span class="hd-side">2027</span>
+        </div>
 
-      <div class="hero-actions">
-        <a class="btn btn-gold" href="#confirmar">📲 Confirmar asistencia</a>
-        <a class="btn btn-light" href="#ubicaciones">📍 Ubicaciones</a>
-        <a class="btn btn-light" href="#itinerario">🕒 Itinerario</a>
-        <a class="btn btn-light" data-gcal href="#" target="_blank" rel="noopener">📅 Google Calendar</a>
-        <button type="button" class="btn btn-light" data-ics>⬇️ Guardar fecha</button>
+        <blockquote class="hero-cantares">
+          “Ponme como un sello sobre tu corazón, como un sello sobre tu brazo, porque el amor es tan fuerte como la muerte… Sus llamas son un fuego ardiente, la llama de Jah.”
+          <cite>— El Cantar de los Cantares 8:6</cite>
+        </blockquote>
+
+        <!-- Reproductor Editorial en Portada (Cántico 132) -->
+        <div id="hero-music-bar" class="hero-music-bar">
+          <div class="hmb-top">🎵 Da play para escuchar nuestra canción</div>
+          <div class="hmb-body">
+            <button type="button" id="hero-play-btn" class="hmb-play" aria-label="Reproducir Cántico 132">▶</button>
+            <div class="hmb-mid">
+              <div class="hmb-song">
+                <span>Cántico 132 · Ahora ya somos uno</span>
+                <small id="hero-audio-time">0:00 / 2:07</small>
+              </div>
+              <div id="hero-audio-track" class="hmb-track" role="slider" aria-label="Progreso de la canción">
+                <div id="hero-audio-fill" class="hmb-fill"></div>
+              </div>
+            </div>
+            <div class="hmb-vol" title="Volumen">
+              <span style="font-size:0.85rem;">🔊</span>
+              <input type="range" id="hero-audio-vol" min="0" max="100" value="92" aria-label="Volumen de la canción">
+            </div>
+          </div>
+        </div>
+
+        <a class="hero-scroll-cue" href="#bienvenida">
+          Desliza para descubrir
+          <span aria-hidden="true">↓</span>
+        </a>
       </div>
     </header>
 
-    <!-- Navegación rápida sticky -->
-    <nav class="quick-nav" aria-label="Accesos rápidos de la invitación">
-      <a href="#ubicaciones">📍 Lugares</a>
-      <a href="#itinerario">🕒 Itinerario</a>
-      <a href="#galeria">📸 Fotos</a>
-      <a href="#vestimenta">👗 Vestimenta</a>
-      <a href="#detalle">💐 Detalle</a>
-      <a class="qnav-cta" href="#confirmar">✅ Confirmar</a>
-    </nav>
+    <!-- Barra rápida sticky -->
+    <div class="quick-nav-wrap">
+      <nav class="quick-nav" aria-label="Accesos rápidos de la invitación">
+        <a href="#fecha">📅 Fecha</a>
+        <a href="#ubicaciones">📍 Lugares</a>
+        <a href="#itinerario">🕒 Itinerario</a>
+        <a href="#galeria">📸 Fotos</a>
+        <a href="#vestimenta">👗 Vestimenta</a>
+        <a href="#detalle">💐 Detalle</a>
+        <a class="qnav-cta" href="#confirmar">✅ Confirmar</a>
+      </nav>
+    </div>
 
-    <!-- 2. UBICACIONES (SALÓN DEL REINO CON FOTO + QUINTA CASA DE PIEDRA CON FOTO) -->
-    <section class="section" id="ubicaciones">
-      <div class="sec-head">
-        <span class="sec-eyebrow">📍 Cuándo y Dónde</span>
-        <h2 class="sec-title">Ceremonia y Recepción</h2>
-        <p class="sec-sub">Nos hará muy felices contar con tu presencia tanto en el Consejo Bíblico de Boda como en la recepción que hemos preparado con mucho cariño.</p>
-      </div>
+    <main>
 
-      <div class="grid-2">
-        <article class="card place-card">
-          <div class="place-banner">
-            <span class="place-banner-badge">1 · Consejo Bíblico de Boda</span>
-            <img src="./galeria_medios/fotos/salon_reino.jpg" alt="Salón del Reino de los Testigos de Jehová, Calle Galo Plaza Lasso">
-          </div>
-          <div class="place-body">
-            <h3>Salón del Reino de los Testigos de Jehová</h3>
-            <div class="info-rows">
-              <div><strong>Fecha:</strong> Viernes 26 de febrero de 2027</div>
-              <div><strong>Llegada:</strong> 3:30 p. m. · <strong>Inicio puntual:</strong> 4:00 p. m.</div>
-              <div><strong>Dirección:</strong> Calle Galo Plaza Lasso, Azogues</div>
-              <div><strong>Presidencia:</strong> Hno. Max Ciobotaru</div>
-              <div><strong>Orador:</strong> Hno. Luis Carangui</div>
-            </div>
-            <p class="place-note">
-              🕊️ <strong>Nota cariñosa (Ecl. 5:1):</strong> Te animamos a llegar desde las <strong>3:30 p. m.</strong> para tomar asiento con calma y mantener el respeto y silencio durante el Consejo Bíblico de Boda y la oración.
+      <!-- 2. BIENVENIDA, BENDICIÓN DE MAMÁS Y ANILLOS ENTRELAZADOS -->
+      <section class="band band-olive-soft" id="bienvenida">
+        <img class="orn-tl" src="./galeria_medios/ornamentos/oliva_tl.webp" alt="" aria-hidden="true">
+        <img class="orn-br" src="./galeria_medios/ornamentos/oliva_br.webp" alt="" aria-hidden="true">
+        <div class="band-inner">
+          <div class="editorial-card" data-reveal="scale">
+            <span class="sec-eyebrow">🌿 Con Gratitud a Jehová</span>
+            <p class="blessing-quote">
+              Porque has formado parte de nuestra historia, queremos que también formes parte de nuestro mejor capítulo.
             </p>
-            <div class="place-foot">
-              <a class="btn btn-sage btn-sm" href="https://maps.app.goo.gl/49Cx1ckLxB5snGxj6" target="_blank" rel="noopener">📍 Abrir en Google Maps</a>
+            <div class="mothers-pill">
+              Con la bendición de Jehová y el amor y apoyo de nuestras queridas madres:<br>
+              <strong>María Peñafiel</strong> &nbsp;·&nbsp; <strong>Lucrecia Cajamarca</strong>
             </div>
-          </div>
-        </article>
-
-        <article class="card place-card">
-          <div class="place-banner">
-            <span class="place-banner-badge">2 · Recepción</span>
-            <img src="./galeria_medios/fotos/quinta_exterior.jpg" alt="Quinta Casa de Piedra — Recepción y Eventos">
-          </div>
-          <div class="place-body">
-            <h3>Quinta Casa de Piedra</h3>
-            <div class="info-rows">
-              <div><strong>Horario:</strong> 6:00 p. m. (18:00) a 1:30 a. m.</div>
-              <div><strong>Dirección:</strong> Autopista Cuenca–Azogues Km 19.6 (sector Chuquipata)</div>
-              <div><strong>Maestro de Ceremonias:</strong> Alfonso Carangui</div>
-              <div><strong>Parqueadero:</strong> Privado gratuito para 50 vehículos</div>
-            </div>
-            <p class="place-note">
-              🍽️ Luego de la sesión de fotos en el Salón del Reino, nos encontraremos en Quinta Casa de Piedra para compartir una recepción alegre, digna y edificante que honre a Jehová (1 Cor. 14:40).
+            <p style="font-family:var(--font-display);font-style:italic;font-size:1.05rem;color:var(--olive-700);">
+              “Una cuerda triple no se rompe fácilmente.” — Eclesiastés 4:12
             </p>
-            <div class="place-foot">
-              <a class="btn btn-gold btn-sm" href="https://www.google.com/maps/search/?api=1&query=Quinta+Casa+de+Piedra+Autopista+Cuenca+Azogues+Chuquipata+Ecuador" target="_blank" rel="noopener">📍 Cómo llegar (Maps)</a>
+            <!-- Anillos de oro entrelazados (SVG vectorial) -->
+            <svg class="rings-svg" viewBox="0 0 110 64" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="goldRing1" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#F2DA96"/>
+                  <stop offset="48%" stop-color="#C89E4A"/>
+                  <stop offset="100%" stop-color="#8A641E"/>
+                </linearGradient>
+              </defs>
+              <circle cx="40" cy="34" r="21" stroke="url(#goldRing1)" stroke-width="5"/>
+              <circle cx="70" cy="30" r="21" stroke="url(#goldRing1)" stroke-width="5"/>
+              <path d="M55 20 A21 21 0 0 1 60 40" stroke="url(#goldRing1)" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. SAVE THE DATE: CUENTA REGRESIVA EDITORIAL + COLLAGE POLAROID -->
+      <section class="band band-ivory" id="fecha">
+        <div class="band-inner">
+          <div class="sec-head" data-reveal="up">
+            <h2 class="sec-script">Save the Date</h2>
+            <p class="sec-sub" style="text-transform:uppercase;letter-spacing:1.6px;font-size:0.8rem;font-weight:700;color:var(--olive-700);">
+              Solo faltan:
+            </p>
+          </div>
+
+          <div class="countdown-editorial" data-reveal="scale" data-delay="90" aria-label="Cuenta regresiva para la boda">
+            <div class="cde-unit"><span class="cde-num" id="cd-days">--</span><span class="cde-lbl">Días</span></div>
+            <span class="cde-colon" aria-hidden="true">:</span>
+            <div class="cde-unit"><span class="cde-num" id="cd-hours">--</span><span class="cde-lbl">Horas</span></div>
+            <span class="cde-colon" aria-hidden="true">:</span>
+            <div class="cde-unit"><span class="cde-num" id="cd-mins">--</span><span class="cde-lbl">Minutos</span></div>
+            <span class="cde-colon" aria-hidden="true">:</span>
+            <div class="cde-unit"><span class="cde-num" id="cd-secs">--</span><span class="cde-lbl">Segundos</span></div>
+          </div>
+
+          <div class="polaroid-stage">
+            <figure class="polaroid tilt-left" data-reveal="left" data-delay="120" tabindex="0" role="button"
+              data-zoom-img="./galeria_medios/fotos/portada.jpg" data-zoom-cap="Freddy & Priscila · Camino a nuestro gran día">
+              <img src="./galeria_medios/fotos/portada.jpg" alt="Freddy y Priscila">
+              <figcaption>Freddy &amp; Priscila</figcaption>
+            </figure>
+
+            <div class="wax-seal wax-seal-sm polaroid-seal" aria-hidden="true">F &amp; P</div>
+
+            <figure class="polaroid tilt-right" data-reveal="right" data-delay="180" tabindex="0" role="button"
+              data-zoom-img="./galeria_medios/fotos/foto2_girasoles.jpg" data-zoom-cap="El amor que Jehová bendice · Cantares 8:6">
+              <img src="./galeria_medios/fotos/foto2_girasoles.jpg" alt="Freddy y Priscila con girasoles">
+              <figcaption>26 · Feb · 2027</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. CALENDARIO EDITORIAL FEBRERO 2027 (CORAZÓN ANIMADO EN EL 26) -->
+      <section class="band band-olive-soft" id="calendario">
+        <img class="orn-tl" src="./galeria_medios/ornamentos/oliva_tl.webp" alt="" aria-hidden="true">
+        <img class="orn-br" src="./galeria_medios/ornamentos/oliva_br.webp" alt="" aria-hidden="true">
+        <div class="band-inner">
+          <div class="cal-card" data-reveal="scale">
+            <div class="cal-month">Febrero</div>
+            <div class="cal-year">2027</div>
+            <div class="cal-grid" aria-label="Calendario de febrero de 2027, boda el viernes 26">
+              <span class="cal-dow">LUN</span><span class="cal-dow">MAR</span><span class="cal-dow">MIE</span><span class="cal-dow">JUE</span><span class="cal-dow">VIE</span><span class="cal-dow">SAB</span><span class="cal-dow">DOM</span>
+              <span class="cal-day">1</span><span class="cal-day">2</span><span class="cal-day">3</span><span class="cal-day">4</span><span class="cal-day">5</span><span class="cal-day">6</span><span class="cal-day">7</span>
+              <span class="cal-day">8</span><span class="cal-day">9</span><span class="cal-day">10</span><span class="cal-day">11</span><span class="cal-day">12</span><span class="cal-day">13</span><span class="cal-day">14</span>
+              <span class="cal-day">15</span><span class="cal-day">16</span><span class="cal-day">17</span><span class="cal-day">18</span><span class="cal-day">19</span><span class="cal-day">20</span><span class="cal-day">21</span>
+              <span class="cal-day">22</span><span class="cal-day">23</span><span class="cal-day">24</span><span class="cal-day">25</span>
+              <span class="cal-day is-wedding" aria-label="Viernes 26 de febrero, día de nuestra boda">
+                26
+                <svg class="cal-heart-svg" viewBox="0 0 46 44" aria-hidden="true">
+                  <path d="M23 39 C18 35, 5 26, 5 15 C5 8, 10 4, 16 4 C20 4, 22 7, 23 10 C24 7, 26 4, 30 4 C36 4, 41 8, 41 15 C41 26, 28 35, 23 39 Z"/>
+                </svg>
+              </span>
+              <span class="cal-day">27</span><span class="cal-day">28</span>
+            </div>
+            <div class="cal-actions">
+              <a class="btn btn-olive btn-sm" data-gcal href="#" target="_blank" rel="noopener">📅 Google Calendar</a>
+              <button type="button" class="btn btn-outline btn-sm" data-ics>⬇️ Guardar recordatorio</button>
             </div>
           </div>
-        </article>
-      </div>
-    </section>
+        </div>
+      </section>
 
-    <!-- 3. ITINERARIO COMPLETO DE LA BODA -->
-    <section class="section" id="itinerario">
-      <div class="sec-head">
-        <span class="sec-eyebrow">🕒 Programa del Día</span>
-        <h2 class="sec-title">Itinerario de la Boda</h2>
-        <p class="sec-sub">“Háganlo todo de forma digna y ordenada.” — 1 Corintios 14:40</p>
-      </div>
+      <!-- 5. UBICACIONES (SALÓN DEL REINO + QUINTA CASA DE PIEDRA — SIN NOMBRES INTERNOS) -->
+      <section class="band band-ivory" id="ubicaciones">
+        <div class="band-inner">
+          <div class="sec-head" data-reveal="up">
+            <span class="sec-eyebrow">📍 Cuándo y Dónde</span>
+            <h2 class="sec-script">Ceremonia y Recepción</h2>
+            <p class="sec-sub">Nos hará muy felices contar con tu presencia tanto en el Consejo Bíblico de Boda como en la recepción que hemos preparado con mucho cariño.</p>
+          </div>
 
-      <!-- FASE 1: SALÓN DEL REINO -->
-      <div class="tl-phase">
-        <strong>📖 Consejo Bíblico de Boda</strong>
-        <span>Salón del Reino · 3:30 p. m. – 5:30 p. m.</span>
-      </div>
-      <div class="timeline">
-        <div class="tl-item">
-          <span class="tl-dot"></span>
-          <span class="tl-time">3:30 p. m.</span>
-          <div class="tl-info">
-            <strong>Llegada al Salón del Reino</strong>
-            <small>Calle Galo Plaza Lasso, Azogues · Recepción y toma de asiento con tranquilidad.</small>
-          </div>
-        </div>
-        <div class="tl-item">
-          <span class="tl-dot"></span>
-          <span class="tl-time">4:00 p. m.</span>
-          <div class="tl-info">
-            <strong>Bienvenida y Presidencia</strong>
-            <small>Inicio puntual del programa a cargo del <strong>Hno. Max Ciobotaru</strong>.</small>
-          </div>
-        </div>
-        <div class="tl-item">
-          <span class="tl-dot"></span>
-          <span class="tl-time">4:05 p. m.</span>
-          <div class="tl-info">
-            <strong>Consejo Bíblico de Boda</strong>
-            <small>Presentado por el <strong>Hno. Luis Carangui</strong>.</small>
-          </div>
-        </div>
-        <div class="tl-item">
-          <span class="tl-dot"></span>
-          <span class="tl-time">4:35 p. m.</span>
-          <div class="tl-info">
-            <strong>Conclusión y Oración Final</strong>
-            <small>Cierre del discurso y oración a cargo del <strong>Hno. Luis Carangui</strong>.</small>
-          </div>
-        </div>
-        <div class="tl-item">
-          <span class="tl-dot"></span>
-          <span class="tl-time">4:40 p. m.</span>
-          <div class="tl-info">
-            <strong>Palabras Finales y Sesión de Fotos</strong>
-            <small>El <strong>Hno. Max Ciobotaru</strong> da la conclusión y anuncia la sesión de fotos con el nuevo matrimonio (y posterior traslado a Quinta Casa de Piedra).</small>
-          </div>
-        </div>
-      </div>
+          <div class="grid-2">
+            <article class="place-card" data-reveal="left">
+              <div class="place-banner">
+                <span class="place-banner-badge">1 · Consejo Bíblico de Boda</span>
+                <img src="./galeria_medios/fotos/salon_reino.jpg" alt="Salón del Reino de los Testigos de Jehová, Calle Galo Plaza Lasso">
+              </div>
+              <div class="place-body">
+                <h3>Salón del Reino de los Testigos de Jehová</h3>
+                <div class="info-rows">
+                  <div><strong>Fecha:</strong> Viernes 26 de febrero de 2027</div>
+                  <div><strong>Llegada:</strong> 3:30 p. m. · <strong>Inicio puntual:</strong> 4:00 p. m.</div>
+                  <div><strong>Dirección:</strong> Calle Galo Plaza Lasso, Azogues</div>
+                </div>
+                <p class="place-note">
+                  🕊️ <strong>Nota cariñosa (Ecl. 5:1):</strong> Te animamos a llegar desde las <strong>3:30 p. m.</strong> para tomar asiento con calma y mantener el respeto y silencio durante el Consejo Bíblico de Boda y la oración.
+                </p>
+                <div class="place-foot">
+                  <a class="btn btn-olive btn-sm" href="https://maps.app.goo.gl/49Cx1ckLxB5snGxj6" target="_blank" rel="noopener">📍 Ver mapa (Google Maps)</a>
+                </div>
+              </div>
+            </article>
 
-      <!-- FASE 2: RECEPCIÓN EN QUINTA CASA DE PIEDRA -->
-      <div class="tl-phase gold-phase">
-        <strong>🌿 Recepción y Celebración</strong>
-        <span>Quinta Casa de Piedra · 6:00 p. m. – 1:30 a. m.</span>
-      </div>
-      <div class="timeline">
-        <div class="tl-item">
-          <span class="tl-dot"></span>
-          <span class="tl-time">6:00 p. m.</span>
-          <div class="tl-info">
-            <strong>Recepción de Invitados</strong>
-            <small>Bienvenida en Quinta Casa de Piedra (Chuquipata) y ubicación en sus mesas.</small>
+            <article class="place-card" data-reveal="right" data-delay="120">
+              <div class="place-banner">
+                <span class="place-banner-badge">2 · Recepción</span>
+                <img src="./galeria_medios/fotos/quinta_exterior.jpg" alt="Quinta Casa de Piedra — Recepción y Eventos">
+              </div>
+              <div class="place-body">
+                <h3>Quinta Casa de Piedra</h3>
+                <div class="info-rows">
+                  <div><strong>Horario:</strong> 6:00 p. m. (18:00) a 1:30 a. m.</div>
+                  <div><strong>Dirección:</strong> Autopista Cuenca–Azogues Km 19.6 (sector Chuquipata)</div>
+                  <div><strong>Parqueadero:</strong> Privado gratuito para 50 vehículos</div>
+                </div>
+                <p class="place-note">
+                  🍽️ Luego de la sesión de fotos en el Salón del Reino, nos encontraremos en Quinta Casa de Piedra para compartir una recepción alegre, digna y edificante que honre a Jehová (1 Cor. 14:40).
+                </p>
+                <div class="place-foot">
+                  <a class="btn btn-gold btn-sm" href="https://www.google.com/maps/search/?api=1&query=Quinta+Casa+de+Piedra+Autopista+Cuenca+Azogues+Chuquipata+Ecuador" target="_blank" rel="noopener">📍 Cómo llegar (Maps)</a>
+                </div>
+              </div>
+            </article>
           </div>
         </div>
-        <div class="tl-item">
-          <span class="tl-dot"></span>
-          <span class="tl-time">6:20 p. m.</span>
-          <div class="tl-info">
-            <strong>Ingreso del Nuevo Matrimonio</strong>
-            <small>Entrada de Freddy &amp; Priscila con aplausos directo a la mesa principal (mamás ubicadas en sus asientos).</small>
-          </div>
-        </div>
-        <div class="tl-item">
-          <span class="tl-dot"></span>
-          <span class="tl-time">6:25 p. m.</span>
-          <div class="tl-info">
-            <strong>Palabras de Bienvenida</strong>
-            <small>A cargo de <strong>Alfonso Carangui</strong>, Maestro de Ceremonias y Director del Banquete.</small>
-          </div>
-        </div>
-        <div class="tl-item">
-          <span class="tl-dot"></span>
-          <span class="tl-time">6:30 p. m.</span>
-          <div class="tl-info">
-            <strong>Agradecimiento de los Novios</strong>
-            <small>Palabras especiales de gratitud de <strong>Freddy y Priscila</strong>.</small>
-          </div>
-        </div>
-        <div class="tl-item">
-          <span class="tl-dot"></span>
-          <span class="tl-time">6:35 p. m.</span>
-          <div class="tl-info">
-            <strong>Brindis Especial</strong>
-            <small>Dirigido con alegría por <strong>Alfonso Carangui</strong>.</small>
-          </div>
-        </div>
-        <div class="tl-item">
-          <span class="tl-dot"></span>
-          <span class="tl-time">6:45 p. m.</span>
-          <div class="tl-info">
-            <strong>Vals y Bailes Especiales</strong>
-            <small>Vals de los novios, seguido del baile de la novia con su mamá (<strong>Lucrecia Cajamarca</strong>) y del novio con su mamá (<strong>María Peñafiel</strong>).</small>
-          </div>
-        </div>
-        <div class="tl-item">
-          <span class="tl-dot"></span>
-          <span class="tl-time">7:00 p. m.</span>
-          <div class="tl-info">
-            <strong>Felicitaciones, Fotos y Recuerdos por Mesa</strong>
-            <small>Freddy y Priscila pasan por cada mesa para saludar, entregar recuerdos y tomarse fotografías con todos.</small>
-          </div>
-        </div>
-        <div class="tl-item">
-          <span class="tl-dot"></span>
-          <span class="tl-time">7:30 p. m.</span>
-          <div class="tl-info">
-            <strong>Oración por los Alimentos</strong>
-            <small>A cargo de <strong>Marco Carangui</strong>.</small>
-          </div>
-        </div>
-        <div class="tl-item">
-          <span class="tl-dot"></span>
-          <span class="tl-time">7:35 p. m.</span>
-          <div class="tl-info">
-            <strong>Cena de Celebración</strong>
-            <small>Servicio del menú en un ambiente cálido, familiar y edificante.</small>
-          </div>
-        </div>
-        <div class="tl-item">
-          <span class="tl-dot"></span>
-          <span class="tl-time">8:30 p. m.</span>
-          <div class="tl-info">
-            <strong>Inicio de la Fiesta y Baile</strong>
-            <small>Apertura con el <strong>baile especial de damas y caballeros</strong>, seguido de pista abierta y celebración sana.</small>
-          </div>
-        </div>
-        <div class="tl-item">
-          <span class="tl-dot"></span>
-          <span class="tl-time">1:30 a. m.</span>
-          <div class="tl-info">
-            <strong>Despedida con Gratitud</strong>
-            <small>Cierre ordenado de nuestra noche especial (madrugada del sábado 27).</small>
-          </div>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 4. NUESTRAS FOTOS (SIN VIDEO PRE-BODA) -->
-    <section class="section" id="galeria">
-      <div class="sec-head">
-        <span class="sec-eyebrow">📸 Nuestros Recuerdos</span>
-        <h2 class="sec-title">Nuestras Fotos</h2>
-        <p class="sec-sub">Un recuerdo especial camino a nuestro gran día. Toca la foto para ampliarla.</p>
-      </div>
+      <!-- 6. ITINERARIO INTERACTIVO (SIN NOMBRES DE ENCARGADOS DESIGNADOS) -->
+      <section class="band band-olive-soft" id="itinerario">
+        <img class="orn-tl" src="./galeria_medios/ornamentos/oliva_tl.webp" alt="" aria-hidden="true">
+        <img class="orn-br" src="./galeria_medios/ornamentos/oliva_br.webp" alt="" aria-hidden="true">
+        <div class="band-inner">
+          <div class="sec-head" data-reveal="up">
+            <span class="sec-eyebrow">🕒 Programa del Día</span>
+            <h2 class="sec-script">Itinerario de la Boda</h2>
+            <p class="sec-sub">“Háganlo todo de forma digna y ordenada.” — 1 Corintios 14:40</p>
+          </div>
 
-      <div id="gallery-grid" class="gallery-grid"></div>
-    </section>
-
-    <!-- 5. CÓDIGO DE VESTIMENTA -->
-    <section class="section" id="vestimenta">
-      <div class="card dress-card">
-        <span class="sec-eyebrow">👗 Código de Vestimenta · 1 Tim. 2:9</span>
-        <h2 class="sec-title" style="margin-top:4px;">Formal / Semiformal Modesta</h2>
-        <p class="sec-sub">Les animamos a vestir de forma elegante, decente y digna, acorde tanto para el Salón del Reino como para la recepción.</p>
-        <div class="swatches">
-          <span class="swatch"><i style="background:#D9CBB8;"></i>Tonos neutros / arena</span>
-          <span class="swatch"><i style="background:#3A5168;"></i>Azul marino</span>
-          <span class="swatch"><i style="background:#7A515B;"></i>Vino / malva</span>
-          <span class="swatch"><i style="background:#8E7454;"></i>Tierra / champagne</span>
-        </div>
-        <p style="font-size:0.86rem;color:var(--sage-800);max-width:540px;margin:8px auto 0;">
-          🌿 <strong>Pequeño detalle con cariño:</strong> reservamos el blanco para la novia y el tono <strong>verde salvia</strong> para el novio y las damas y caballeros.
-        </p>
-      </div>
-    </section>
-
-    <!-- 6. DETALLE ECONÓMICO / LLUVIA DE SOBRES -->
-    <section class="section" id="detalle">
-      <div class="card gift-card">
-        <span class="sec-eyebrow">💐 Un Detalle con Cariño · 2 Cor. 9:7</span>
-        <h2 class="sec-title" style="margin:4px 0 12px;">Tu Presencia es Nuestro Mayor Regalo</h2>
-        <p class="gift-quote">
-          “Nuestro mayor regalo es contar con su cariño, sus oraciones y su presencia en este día tan especial para honrar a Jehová. Si además desean tener un detalle económico con nosotros al iniciar nuestro hogar, agradecemos de todo corazón cualquier muestra de generosidad.”
-        </p>
-        <button type="button" class="btn btn-outline" id="btn-toggle-bank">💳 Ver datos para transferencia</button>
-
-        <div id="bank-panel" class="bank-panel" hidden>
-          <div class="bank-row"><span>Banco</span><strong>Banco Pichincha</strong></div>
-          <div class="bank-row"><span>Tipo de cuenta</span><strong>Cuenta de Ahorros</strong></div>
-          <div class="bank-row">
-            <span>Número de cuenta</span>
-            <div class="bank-val-copy">
-              <strong>2210811947</strong>
-              <button type="button" class="copy-mini" data-copy="2210811947" data-copy-label="Número de cuenta">Copiar</button>
+          <!-- FASE 1: SALÓN DEL REINO -->
+          <div class="tl-phase" data-reveal="up">
+            <strong>📖 Consejo Bíblico de Boda</strong>
+            <span>Salón del Reino · 3:30 p. m. – 5:30 p. m.</span>
+          </div>
+          <div class="timeline">
+            <div class="tl-item" data-reveal="left" data-delay="40">
+              <span class="tl-dot"></span>
+              <span class="tl-ico" aria-hidden="true">🏛️</span>
+              <span class="tl-time">3:30 p. m.</span>
+              <div class="tl-info">
+                <strong>Llegada al Salón del Reino</strong>
+                <small>Calle Galo Plaza Lasso, Azogues · Recepción y toma de asiento con tranquilidad.</small>
+              </div>
+            </div>
+            <div class="tl-item" data-reveal="right" data-delay="90">
+              <span class="tl-dot"></span>
+              <span class="tl-ico" aria-hidden="true">🌿</span>
+              <span class="tl-time">4:00 p. m.</span>
+              <div class="tl-info">
+                <strong>Bienvenida e Inicio del Programa</strong>
+                <small>Apertura puntual de nuestra ceremonia delante de Jehová.</small>
+              </div>
+            </div>
+            <div class="tl-item" data-reveal="left" data-delay="140">
+              <span class="tl-dot"></span>
+              <span class="tl-ico" aria-hidden="true">📖</span>
+              <span class="tl-time">4:05 p. m.</span>
+              <div class="tl-info">
+                <strong>Consejo Bíblico de Boda</strong>
+                <small>Hermoso discurso basado en los principios de la Biblia para el matrimonio.</small>
+              </div>
+            </div>
+            <div class="tl-item" data-reveal="right" data-delay="190">
+              <span class="tl-dot"></span>
+              <span class="tl-ico" aria-hidden="true">🙏</span>
+              <span class="tl-time">4:35 p. m.</span>
+              <div class="tl-info">
+                <strong>Conclusión y Oración Final</strong>
+                <small>Cierre del discurso y oración de gratitud pidiendo la bendición de Jehová.</small>
+              </div>
+            </div>
+            <div class="tl-item" data-reveal="left" data-delay="240">
+              <span class="tl-dot"></span>
+              <span class="tl-ico" aria-hidden="true">📸</span>
+              <span class="tl-time">4:40 p. m.</span>
+              <div class="tl-info">
+                <strong>Palabras Finales y Sesión de Fotos</strong>
+                <small>Recuerdos fotográficos con el nuevo matrimonio y posterior traslado a Quinta Casa de Piedra.</small>
+              </div>
             </div>
           </div>
-          <div class="bank-row"><span>Titular</span><strong>Freddy Giovanny Peñafiel Contreras</strong></div>
-          <div class="bank-row">
-            <span>Cédula</span>
-            <div class="bank-val-copy">
-              <strong>0302886403</strong>
-              <button type="button" class="copy-mini" data-copy="0302886403" data-copy-label="Cédula">Copiar</button>
+
+          <!-- FASE 2: RECEPCIÓN EN QUINTA CASA DE PIEDRA -->
+          <div class="tl-phase gold-phase" data-reveal="up">
+            <strong>🌿 Recepción y Celebración</strong>
+            <span>Quinta Casa de Piedra · 6:00 p. m. – 1:30 a. m.</span>
+          </div>
+          <div class="timeline">
+            <div class="tl-item" data-reveal="left" data-delay="40">
+              <span class="tl-dot"></span>
+              <span class="tl-ico" aria-hidden="true">✨</span>
+              <span class="tl-time">6:00 p. m.</span>
+              <div class="tl-info">
+                <strong>Recepción de Invitados</strong>
+                <small>Bienvenida en Quinta Casa de Piedra (Chuquipata) y ubicación en sus mesas.</small>
+              </div>
+            </div>
+            <div class="tl-item" data-reveal="right" data-delay="80">
+              <span class="tl-dot"></span>
+              <span class="tl-ico" aria-hidden="true">💍</span>
+              <span class="tl-time">6:20 p. m.</span>
+              <div class="tl-info">
+                <strong>Ingreso del Nuevo Matrimonio y Bienvenida</strong>
+                <small>Entrada de Freddy &amp; Priscila con aplausos hacia la mesa principal y palabras de apertura.</small>
+              </div>
+            </div>
+            <div class="tl-item" data-reveal="left" data-delay="120">
+              <span class="tl-dot"></span>
+              <span class="tl-ico" aria-hidden="true">🥂</span>
+              <span class="tl-time">6:30 p. m.</span>
+              <div class="tl-info">
+                <strong>Agradecimiento de los Novios y Brindis Especial</strong>
+                <small>Palabras de gratitud de Freddy y Priscila y momento alegre de celebración.</small>
+              </div>
+            </div>
+            <div class="tl-item" data-reveal="right" data-delay="160">
+              <span class="tl-dot"></span>
+              <span class="tl-ico" aria-hidden="true">🎶</span>
+              <span class="tl-time">6:45 p. m.</span>
+              <div class="tl-info">
+                <strong>Vals de los Novios y Bailes Especiales</strong>
+                <small>Primer baile de los novios, seguido del baile especial junto a sus queridas mamás.</small>
+              </div>
+            </div>
+            <div class="tl-item" data-reveal="left" data-delay="200">
+              <span class="tl-dot"></span>
+              <span class="tl-ico" aria-hidden="true">🎁</span>
+              <span class="tl-time">7:00 p. m.</span>
+              <div class="tl-info">
+                <strong>Felicitaciones, Fotos y Recuerdos por Mesa</strong>
+                <small>Freddy y Priscila pasan por cada mesa para saludar, entregar recuerdos y tomarse fotografías.</small>
+              </div>
+            </div>
+            <div class="tl-item" data-reveal="right" data-delay="240">
+              <span class="tl-dot"></span>
+              <span class="tl-ico" aria-hidden="true">🍽️</span>
+              <span class="tl-time">7:30 p. m.</span>
+              <div class="tl-info">
+                <strong>Oración por los Alimentos y Cena de Celebración</strong>
+                <small>Agradecimiento a Jehová y servicio del menú en un ambiente cálido y familiar.</small>
+              </div>
+            </div>
+            <div class="tl-item" data-reveal="left" data-delay="280">
+              <span class="tl-dot"></span>
+              <span class="tl-ico" aria-hidden="true">💃</span>
+              <span class="tl-time">8:30 p. m.</span>
+              <div class="tl-info">
+                <strong>Inicio de la Fiesta y Baile</strong>
+                <small>Presentación especial de baile y pista abierta para celebrar con alegría sana.</small>
+              </div>
+            </div>
+            <div class="tl-item tl-closing" data-reveal="scale" data-delay="320">
+              <span class="tl-dot"></span>
+              <span class="tl-ico" aria-hidden="true">🌙</span>
+              <span class="tl-time">1:30 a. m.</span>
+              <div class="tl-info">
+                <strong>Despedida con Gratitud y Cierre Ordenado</strong>
+                <small>Culminación de nuestra noche especial con todo nuestro cariño (madrugada del sábado 27).</small>
+              </div>
             </div>
           </div>
-          <p style="margin-top:10px;font-size:0.82rem;color:var(--text-muted);text-align:center;">También habrá un buzón de sobres en la recepción. ¡Gracias de corazón!</p>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 7. CONFIRMACIÓN DIRECTA POR WHATSAPP (SIN FORMULARIO) -->
-    <section class="section" id="confirmar">
-      <div class="sec-head">
-        <span class="sec-eyebrow">✅ Confirmación · Prov. 22:3</span>
-        <h2 class="sec-title">Confirma tu Asistencia por WhatsApp</h2>
-        <p class="sec-sub">Con un solo toque se abrirá nuestro WhatsApp con un mensaje breve listo para que solo completes tus datos y lo envíes.</p>
-      </div>
-
-      <div class="card wa-rsvp-card">
-        <div class="wa-rsvp-actions">
-          <a class="btn btn-wa" data-wa-rsvp="si" href="https://wa.me/593998952547" target="_blank" rel="noopener">
-            📲 Sí, asistiré — Confirmar por WhatsApp
-          </a>
-          <a class="btn btn-outline" data-wa-rsvp="no" href="https://wa.me/593998952547" target="_blank" rel="noopener">
-            💌 No podré asistir — Avisar por WhatsApp
-          </a>
+      <!-- 7. NUESTRAS FOTOS (GALERÍA INTERACTIVA) -->
+      <section class="band band-ivory" id="galeria">
+        <div class="band-inner">
+          <div class="sec-head" data-reveal="up">
+            <span class="sec-eyebrow">📸 Nuestros Recuerdos</span>
+            <h2 class="sec-script">Nuestras Fotos</h2>
+            <p class="sec-sub">Algunos recuerdos especiales camino a nuestro gran día. Toca cualquier foto para ampliarla.</p>
+          </div>
+          <div class="gallery-wrap">
+            <div id="gallery-grid" class="gallery-grid"></div>
+          </div>
         </div>
+      </section>
 
-        <div class="wa-rsvp-preview">
-          <strong>📝 Al abrir WhatsApp solo completa estos datos breves:</strong>
-          <ul>
-            <li>Tu <b>Nombre / Familia</b></li>
-            <li><b>Total de personas</b> que asisten (incluidos niños)</li>
-            <li>Un <b>mensaje o texto bíblico</b> <em>(opcional)</em></li>
-          </ul>
+      <!-- 8. CÓDIGO DE VESTIMENTA (EDITORIAL) -->
+      <section class="band band-olive-soft" id="vestimenta">
+        <img class="orn-tl" src="./galeria_medios/ornamentos/oliva_tl.webp" alt="" aria-hidden="true">
+        <img class="orn-br" src="./galeria_medios/ornamentos/oliva_br.webp" alt="" aria-hidden="true">
+        <div class="band-inner">
+          <div class="editorial-card" data-reveal="scale">
+            <span class="sec-eyebrow">👗 Dress Code · 1 Tim. 2:9</span>
+            <h2 class="sec-script">Código de Vestimenta</h2>
+            <p style="font-family:var(--font-display);font-size:1.35rem;font-weight:700;letter-spacing:1.4px;color:var(--olive-900);text-transform:uppercase;margin-top:4px;">
+              Formal / Semiformal Modesta
+            </p>
+            <p class="sec-sub">Les animamos a vestir de forma elegante, decente y digna, acorde tanto para el Salón del Reino como para la recepción.</p>
+            <div class="sparkle-divider" aria-hidden="true">✦ ✦ ✦</div>
+            <div class="dress-swatches" aria-label="Paleta sugerida para invitados">
+              <i style="background:#DFD2BD;" title="Champagne"></i>
+              <i style="background:#C4B093;" title="Arena"></i>
+              <i style="background:#8C7762;" title="Tierra / Topo"></i>
+              <i style="background:#34475C;" title="Azul marino"></i>
+              <i style="background:#6D4550;" title="Vino suave"></i>
+            </div>
+            <div class="dress-reserve">
+              🌿 <strong>Pequeño detalle con cariño:</strong> reservamos el <strong>color blanco para la novia</strong> y el tono <strong>verde oliva para la boda</strong>.
+            </div>
+          </div>
         </div>
+      </section>
 
-        <p class="wa-direct-num">
-          WhatsApp / Teléfono de Freddy: <strong>0998 952 547</strong>
-        </p>
-      </div>
-    </section>
+      <!-- 9. DETALLE CON CARIÑO / LLUVIA DE SOBRES Y BANCO -->
+      <section class="band band-ivory" id="detalle">
+        <div class="band-inner">
+          <div class="editorial-card" data-reveal="up">
+            <span class="sec-eyebrow">💐 Un Detalle con Cariño · 2 Cor. 9:7</span>
+            <h2 class="sec-script">Sugerencia de Regalo</h2>
+            <div class="sparkle-divider" aria-hidden="true">✦ ✉ ✦</div>
+            <p class="gift-quote">
+              “Nuestro mayor regalo es contar con su cariño, sus oraciones y su presencia en este día tan especial para honrar a Jehová. Si además desean tener un detalle económico con nosotros al iniciar nuestro hogar, agradecemos de todo corazón cualquier muestra de generosidad.”
+            </p>
+            <button type="button" class="btn btn-outline" id="btn-toggle-bank">💳 Ver datos para transferencia</button>
+
+            <div id="bank-panel" class="bank-panel" hidden>
+              <div class="bank-row"><span>Banco</span><strong>Banco Pichincha</strong></div>
+              <div class="bank-row"><span>Tipo de cuenta</span><strong>Cuenta de Ahorros</strong></div>
+              <div class="bank-row">
+                <span>Número de cuenta</span>
+                <div class="bank-val-copy">
+                  <strong>2210811947</strong>
+                  <button type="button" class="copy-mini" data-copy="2210811947" data-copy-label="Número de cuenta">Copiar</button>
+                </div>
+              </div>
+              <div class="bank-row"><span>Titular</span><strong>Freddy Giovanny Peñafiel Contreras</strong></div>
+              <div class="bank-row">
+                <span>Cédula</span>
+                <div class="bank-val-copy">
+                  <strong>0302886403</strong>
+                  <button type="button" class="copy-mini" data-copy="0302886403" data-copy-label="Cédula">Copiar</button>
+                </div>
+              </div>
+              <p style="margin-top:10px;font-size:0.82rem;color:var(--text-muted);text-align:center;">También habrá un buzón de sobres en la recepción. ¡Gracias de corazón!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. SOBRE DE CONFIRMACIÓN DIRECTA POR WHATSAPP (ESTILO TIKTOK) -->
+      <section class="band band-olive-soft" id="confirmar">
+        <img class="orn-tl" src="./galeria_medios/ornamentos/oliva_tl.webp" alt="" aria-hidden="true">
+        <img class="orn-br" src="./galeria_medios/ornamentos/oliva_br.webp" alt="" aria-hidden="true">
+        <div class="band-inner">
+          <div class="sec-head" data-reveal="up">
+            <span class="sec-eyebrow">✅ Confirmación · Prov. 22:3</span>
+            <h2 class="sec-script">Confirmar Asistencia</h2>
+            <p class="sec-sub">Con un solo toque se abrirá WhatsApp con un mensaje breve listo para que solo completes tus datos y lo envíes.</p>
+          </div>
+
+          <div class="rsvp-envelope-card" data-reveal="scale" data-delay="80">
+            <div class="rsvp-env-flap">
+              <div class="rsvp-crest">F &amp; P</div>
+            </div>
+            <div class="rsvp-seal-bridge">
+              <div class="wax-seal" aria-hidden="true">F &amp; P</div>
+            </div>
+            <div class="rsvp-env-pocket">
+              <div class="rsvp-script">¡Te esperamos!</div>
+              <p class="rsvp-lead">Será un honor celebrar este día contigo y honrar juntos a Jehová.</p>
+
+              <div class="wa-rsvp-actions">
+                <a class="btn btn-wa" data-wa-rsvp="si" href="https://wa.me/593998952547" target="_blank" rel="noopener">
+                  📲 Sí, asistiré — Confirmar por WhatsApp
+                </a>
+                <a class="btn btn-outline-light" data-wa-rsvp="no" href="https://wa.me/593998952547" target="_blank" rel="noopener">
+                  💌 No podré asistir — Avisar por WhatsApp
+                </a>
+              </div>
+
+              <div class="wa-rsvp-preview">
+                <strong>📝 Al abrir WhatsApp solo completa:</strong>
+                <ul>
+                  <li>Tu <b>Nombre / Familia</b></li>
+                  <li><b>Total de personas</b> que asisten (incluidos niños)</li>
+                  <li>Un <b>mensaje o texto bíblico</b> <em>(opcional)</em></li>
+                </ul>
+              </div>
+
+              <p class="wa-direct-num">WhatsApp / Teléfono: <strong>0998 952 547</strong></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
 
     <footer class="site-foot">
-      <blockquote>“Ya sea que coman o beban o hagan cualquier otra cosa, háganlo todo para la gloria de Dios.”</blockquote>
-      <p><strong>1 Corintios 10:31</strong> · Con amor, Freddy &amp; Priscila · Azogues, Ecuador</p>
+      <div class="foot-sign" data-reveal="up">Freddy &amp; Priscila</div>
+      <blockquote data-reveal="fade">“Ya sea que coman o beban o hagan cualquier otra cosa, háganlo todo para la gloria de Dios.”</blockquote>
+      <p><strong>1 Corintios 10:31</strong> · Azogues, Ecuador · 26 de Febrero de 2027</p>
     </footer>
-  </main>
+  </div>
 
   <!-- Lightbox de fotos -->
   <div id="lightbox" class="lightbox" role="dialog" aria-label="Vista ampliada de foto">

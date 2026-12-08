@@ -30,8 +30,6 @@ export const SITE_CONFIG = {
     title: 'Consejo Bíblico de Boda',
     name: 'Salón del Reino de los Testigos de Jehová',
     address: 'Calle Galo Plaza Lasso, Azogues, Cañar',
-    chairman: 'Hermano Max Ciobotaru',
-    speaker: 'Hermano Luis Carangui',
     mapsUrl: 'https://maps.app.goo.gl/49Cx1ckLxB5snGxj6',
     arrivalHint: 'Te sugerimos llegar desde las 3:30 p. m. para tomar asiento con tranquilidad.',
   },
@@ -40,8 +38,6 @@ export const SITE_CONFIG = {
     name: 'Quinta Casa de Piedra',
     subtitle: 'Recepción y Eventos',
     address: 'Autopista Cuenca–Azogues Km 19.6 (sector Chuquipata)',
-    mc: 'Alfonso Carangui',
-    foodPrayer: 'Marco Carangui',
     parking: 'Parqueadero privado gratuito para 50 vehículos',
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Quinta+Casa+de+Piedra+Autopista+Cuenca+Azogues+Chuquipata+Ecuador',
   },
@@ -100,8 +96,7 @@ export const SITE_CONFIG = {
     ],
     gallery: [
       { src: 'galeria_medios/fotos/portada.jpg', caption: 'Freddy & Priscila · Camino a nuestro gran día' },
-      // Cuando agregues más fotos en galeria_medios/fotos/, añádelas así:
-      // { src: 'galeria_medios/fotos/foto2.jpg', caption: 'Nuestra historia juntos' },
+      { src: 'galeria_medios/fotos/foto2_girasoles.jpg', caption: 'El amor que Jehová bendice · Cantares 8:6' },
     ],
   },
 };

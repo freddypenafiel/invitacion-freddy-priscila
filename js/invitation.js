@@ -1,11 +1,18 @@
-// Motor interactivo compartido para las Invitaciones Web (Presencial y Zoom)
-// Incluye: sobre animado, reproducción real de Cántico 132 (sjjm_S_132) con control de volumen,
-// cuenta regresiva, hora local automática (Zoom), galería ampliable, calendario, copia 1-toque
-// y confirmación directa a WhatsApp (Presencial).
+// Motor editorial interactivo compartido para las Invitaciones Web (Presencial y Zoom)
+// Incluye: sobre animado, reproducción real de Cántico 132 (barra en portada + dock flotante
+// sincronizados con volumen), transiciones coreografiadas al hacer scroll, parallax suave,
+// barra de progreso dorada, calendario animado, galería lightbox, copia 1-toque y WhatsApp.
 import { SITE_CONFIG } from './config.js';
 
 function esc(v) {
   return String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function fmtTime(sec) {
+  if (!Number.isFinite(sec) || sec < 0) return '0:00';
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return `${m}:${String(s).padStart(2, '0')}`;
 }
 
 function showToast(msg) {
@@ -50,9 +57,9 @@ function createSongPlayer(basePath) {
   const listeners = new Set();
   const notify = () => listeners.forEach((fn) => fn());
 
-  audio.addEventListener('play', notify);
-  audio.addEventListener('pause', notify);
-  audio.addEventListener('volumechange', notify);
+  ['play', 'pause', 'volumechange', 'timeupdate', 'loadedmetadata'].forEach((ev) => {
+    audio.addEventListener(ev, notify);
+  });
 
   return {
     el: audio,
@@ -101,40 +108,87 @@ function createSongPlayer(basePath) {
       }
       notify();
     },
+    seekRatio(ratio) {
+      if (Number.isFinite(audio.duration) && audio.duration > 0) {
+        audio.currentTime = Math.max(0, Math.min(audio.duration, ratio * audio.duration));
+      }
+    },
   };
 }
 
-function initAudioDock(player) {
+function initAudioControls(player) {
+  // Floating dock controls
+  const dock = document.getElementById('audio-dock');
   const toggleBtn = document.getElementById('btn-audio-toggle');
   const muteBtn = document.getElementById('btn-audio-mute');
   const slider = document.getElementById('audio-volume');
   const lbl = toggleBtn?.querySelector('.aud-lbl');
 
+  // Hero inline editorial music bar controls
+  const heroPlayer = document.getElementById('hero-music-bar');
+  const heroPlayBtn = document.getElementById('hero-play-btn');
+  const heroProgress = document.getElementById('hero-audio-fill');
+  const heroBarTrack = document.getElementById('hero-audio-track');
+  const heroTime = document.getElementById('hero-audio-time');
+  const heroVolSlider = document.getElementById('hero-audio-vol');
+
   const syncUI = () => {
     const playing = player.isPlaying();
     const vol = Math.round(player.getVolume() * 100);
+    const dur = player.el.duration || 127;
+    const cur = player.el.currentTime || 0;
+    const pct = dur > 0 ? Math.min(100, (cur / dur) * 100) : 0;
+
     if (toggleBtn) {
       toggleBtn.classList.toggle('playing', playing);
       toggleBtn.setAttribute('aria-pressed', String(playing));
     }
     if (lbl) lbl.textContent = playing ? 'Pausar' : 'Escuchar';
     if (slider && Number(slider.value) !== vol) slider.value = String(vol);
+    if (heroVolSlider && Number(heroVolSlider.value) !== vol) heroVolSlider.value = String(vol);
+
+    const volIco = vol === 0 ? '🔇' : vol < 45 ? '🔉' : '🔊';
     if (muteBtn) {
-      muteBtn.textContent = vol === 0 ? '🔇' : vol < 45 ? '🔉' : '🔊';
+      muteBtn.textContent = volIco;
       muteBtn.setAttribute('aria-label', vol === 0 ? 'Activar sonido' : 'Silenciar');
     }
+
+    if (heroPlayBtn) {
+      heroPlayBtn.classList.toggle('playing', playing);
+      heroPlayBtn.setAttribute('aria-label', playing ? 'Pausar música' : 'Reproducir Cántico 132');
+      heroPlayBtn.innerHTML = playing ? '❚❚' : '▶';
+    }
+    if (heroProgress) heroProgress.style.width = `${pct.toFixed(1)}%`;
+    if (heroTime) heroTime.textContent = `${fmtTime(cur)} / ${fmtTime(dur)}`;
   };
 
   player.onChange(syncUI);
   syncUI();
 
   toggleBtn?.addEventListener('click', () => { player.toggle(); });
+  heroPlayBtn?.addEventListener('click', () => { player.toggle(); });
   muteBtn?.addEventListener('click', () => { player.toggleMute(); });
-  slider?.addEventListener('input', (e) => {
+
+  const onVolInput = (e) => {
     const pct = Number(e.target.value);
     player.setVolume(pct / 100);
     if (pct > 0 && !player.isPlaying()) player.start();
+  };
+  slider?.addEventListener('input', onVolInput);
+  heroVolSlider?.addEventListener('input', onVolInput);
+
+  heroBarTrack?.addEventListener('click', (e) => {
+    const rect = heroBarTrack.getBoundingClientRect();
+    if (rect.width > 0) player.seekRatio((e.clientX - rect.left) / rect.width);
   });
+
+  // Mostrar dock flotante con suavidad al bajar más allá del reproductor de portada
+  if (dock && heroPlayer && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      dock.classList.toggle('dock-compact-hide', entries[0].isIntersecting);
+    }, { threshold: 0.25 });
+    io.observe(heroPlayer);
+  }
 }
 
 /* ---------------- Sobre Digital Interactivo ---------------- */
@@ -148,20 +202,20 @@ function initEnvelope(player) {
     if (opened) return;
     opened = true;
     screen.classList.add('opening');
-    // Reproducir música de fondo (Cántico 132) inmediatamente dentro del gesto del usuario
     player.start();
     setTimeout(() => {
       screen.classList.add('opened');
       document.body.classList.remove('envelope-locked');
-      setTimeout(() => screen.remove(), 750);
-    }, 520);
+      document.body.classList.add('page-ready');
+      setTimeout(() => screen.remove(), 780);
+    }, 560);
   };
 
   screen.querySelector('#env-box')?.addEventListener('click', open);
   screen.querySelector('#btn-open-env')?.addEventListener('click', open);
 }
 
-/* ---------------- Cuenta Regresiva + Hora Local (Zoom) ---------------- */
+/* ---------------- Cuenta Regresiva Editorial + Hora Local (Zoom) ---------------- */
 function initCountdown(mode) {
   const targetMs = new Date(SITE_CONFIG.date.isoStart).getTime();
   const els = [
@@ -205,7 +259,7 @@ function initCountdown(mode) {
   }
 }
 
-/* ---------------- Calendario (.ics y Google Calendar) ---------------- */
+/* ---------------- Calendario (.ics y Google Calendar — sin nombres internos) ---------------- */
 function initCalendar(mode) {
   const title = mode === 'zoom'
     ? 'Boda Freddy & Priscila (Consejo Bíblico por Zoom)'
@@ -216,8 +270,8 @@ function initCalendar(mode) {
     ? `Zoom — ID: ${SITE_CONFIG.zoom.meetingId} | Código: ${SITE_CONFIG.zoom.passcode} (${SITE_CONFIG.zoom.joinUrl})`
     : `${SITE_CONFIG.ceremony.name} (${SITE_CONFIG.ceremony.address}) y ${SITE_CONFIG.reception.name} (${SITE_CONFIG.reception.address})`;
   const details = mode === 'zoom'
-    ? `Consejo Bíblico de Boda de Freddy Peñafiel y Priscila Dumancela (4:00 p. m. hora de Ecuador). Zoom ID: ${SITE_CONFIG.zoom.meetingId} · Código: ${SITE_CONFIG.zoom.passcode}. “Una cuerda triple no se rompe fácilmente” (Eclesiastés 4:12).`
-    : '3:30 p. m. Llegada al Salón del Reino · 4:00 p. m. Consejo Bíblico de Boda (Presidencia: Hno. Max Ciobotaru · Orador: Hno. Luis Carangui) · 6:00 p. m. Recepción en Quinta Casa de Piedra. “Una cuerda triple no se rompe fácilmente” (Eclesiastés 4:12).';
+    ? `Consejo Bíblico de Boda de Freddy Peñafiel y Priscila Dumancela (4:00 p. m. hora de Ecuador). Zoom ID: ${SITE_CONFIG.zoom.meetingId} · Código: ${SITE_CONFIG.zoom.passcode}. “Ponme como un sello sobre tu corazón” (El Cantar de los Cantares 8:6).`
+    : '3:30 p. m. Llegada al Salón del Reino · 4:00 p. m. Consejo Bíblico de Boda · 6:00 p. m. Recepción en Quinta Casa de Piedra. “Ponme como un sello sobre tu corazón” (El Cantar de los Cantares 8:6).';
 
   const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${startUtc}/${endUtc}&details=${encodeURIComponent(details)}&location=${encodeURIComponent(loc)}`;
   document.querySelectorAll('[data-gcal]').forEach((a) => { a.href = gcalUrl; });
@@ -248,17 +302,8 @@ function initCalendar(mode) {
   });
 }
 
-/* ---------------- Galería de Fotos Ampliable (sin video pre-boda) ---------------- */
+/* ---------------- Galería Editorial + Polaroids + Lightbox ---------------- */
 function initMedia(basePath) {
-  const galEl = document.getElementById('gallery-grid');
-  if (!galEl) return;
-  const photos = SITE_CONFIG.media.gallery || [];
-  galEl.innerHTML = photos.map((ph, i) => `
-    <figure class="gal-item" data-idx="${i}" tabindex="0" role="button" aria-label="Ampliar foto: ${esc(ph.caption || 'Freddy & Priscila')}">
-      <img src="${esc(basePath + ph.src)}" alt="${esc(ph.caption || 'Freddy & Priscila')}" loading="lazy">
-      ${ph.caption ? `<figcaption class="gal-cap">${esc(ph.caption)}</figcaption>` : ''}
-    </figure>`).join('');
-
   const lb = document.getElementById('lightbox');
   const lbImg = document.getElementById('lb-img');
   const lbCap = document.getElementById('lb-cap');
@@ -267,22 +312,42 @@ function initMedia(basePath) {
   lb?.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLb(); });
 
-  const openPhoto = (idx) => {
-    const ph = photos[idx];
-    if (!ph || !lb) return;
-    lbImg.src = basePath + ph.src;
-    lbImg.alt = ph.caption || 'Freddy & Priscila';
-    lbCap.textContent = ph.caption || '';
+  const openLightbox = (src, caption) => {
+    if (!lb || !lbImg) return;
+    lbImg.src = src;
+    lbImg.alt = caption || 'Freddy & Priscila';
+    if (lbCap) lbCap.textContent = caption || '';
     lb.classList.add('open');
   };
 
+  // Vincular fotos Polaroid interactivas del collage
+  document.querySelectorAll('[data-zoom-img]').forEach((el) => {
+    const trigger = () => openLightbox(el.dataset.zoomImg, el.dataset.zoomCap || '');
+    el.addEventListener('click', trigger);
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); trigger(); }
+    });
+  });
+
+  // Renderizar galería principal con sello dorado central cuando hay 2+ fotos
+  const galEl = document.getElementById('gallery-grid');
+  if (!galEl) return;
+  const photos = SITE_CONFIG.media.gallery || [];
+  galEl.innerHTML = photos.map((ph, i) => `
+    <figure class="gal-item" data-idx="${i}" data-reveal="scale" data-delay="${i * 110}" tabindex="0" role="button" aria-label="Ampliar foto: ${esc(ph.caption || 'Freddy & Priscila')}">
+      <div class="gal-frame">
+        <img src="${esc(basePath + ph.src)}" alt="${esc(ph.caption || 'Freddy & Priscila')}" loading="lazy">
+      </div>
+      ${ph.caption ? `<figcaption class="gal-cap">${esc(ph.caption)}</figcaption>` : ''}
+    </figure>`).join('');
+
   galEl.querySelectorAll('.gal-item').forEach((card) => {
-    card.addEventListener('click', () => openPhoto(Number(card.dataset.idx)));
+    const ph = photos[Number(card.dataset.idx)];
+    if (!ph) return;
+    const go = () => openLightbox(basePath + ph.src, ph.caption || '');
+    card.addEventListener('click', go);
     card.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openPhoto(Number(card.dataset.idx));
-      }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
     });
   });
 }
@@ -296,6 +361,11 @@ function initBankAndCopy() {
       const opening = panel.hidden;
       panel.hidden = !opening;
       toggleBtn.textContent = opening ? 'Ocultar datos bancarios' : '💳 Ver datos para transferencia';
+      if (opening) {
+        panel.classList.remove('bank-anim');
+        void panel.offsetWidth;
+        panel.classList.add('bank-anim');
+      }
     });
   }
 
@@ -334,7 +404,7 @@ function initZoomCard() {
         </div>
       </div>
       <div class="zoom-join-wrap">
-        <a class="btn btn-sage" href="${esc(z.joinUrl)}" target="_blank" rel="noopener">💻 Unirse al Consejo Bíblico por Zoom</a>
+        <a class="btn btn-olive" href="${esc(z.joinUrl)}" target="_blank" rel="noopener">💻 Unirse al Consejo Bíblico por Zoom</a>
         <p class="zoom-join-hint">Si Zoom solicita el código al entrar, ingresa <strong>${esc(z.passcode)}</strong>.</p>
       </div>`;
     mount.querySelectorAll('[data-copy]').forEach((btn) => {
@@ -343,28 +413,76 @@ function initZoomCard() {
   }
 }
 
-/* ---------------- Animaciones al hacer scroll ---------------- */
-function initReveal() {
-  const sections = document.querySelectorAll('.section');
+/* ---------------- Coreografía de Scroll (Transiciones + Progreso + Parallax) ---------------- */
+function initScrollChoreography() {
+  const items = document.querySelectorAll('[data-reveal]');
+  items.forEach((el) => {
+    const delay = Number(el.dataset.delay || 0);
+    if (delay > 0) el.style.transitionDelay = `${delay}ms`;
+  });
+
   if (!('IntersectionObserver' in window)) {
-    sections.forEach((s) => s.classList.add('visible'));
-    return;
+    items.forEach((el) => el.classList.add('is-visible'));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) {
+          en.target.classList.add('is-visible');
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.02, rootMargin: '0px 0px 45px 0px' });
+    items.forEach((el) => io.observe(el));
   }
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((en) => {
-      if (en.isIntersecting) {
-        en.target.classList.add('visible');
-        io.unobserve(en.target);
+
+  // Barra dorada de progreso de lectura + parallax suave en portada
+  const progressBar = document.getElementById('scroll-progress');
+  const heroBg = document.querySelector('.hero-photo-bg');
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let ticking = false;
+
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (progressBar && docHeight > 0) {
+        progressBar.style.transform = `scaleX(${Math.min(1, Math.max(0, scrollTop / docHeight))})`;
       }
+      if (heroBg && !reducedMotion && scrollTop < 900) {
+        heroBg.style.transform = `translate3d(0, ${(scrollTop * 0.16).toFixed(1)}px, 0) scale(1.04)`;
+      }
+      ticking = false;
     });
-  }, { threshold: 0.06 });
-  sections.forEach((s) => io.observe(s));
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Resaltar enlace activo en la barra rápida sticky
+  const navLinks = [...document.querySelectorAll('.quick-nav a[href^="#"]')];
+  if (navLinks.length && 'IntersectionObserver' in window) {
+    const map = new Map();
+    navLinks.forEach((a) => {
+      const sec = document.querySelector(a.getAttribute('href'));
+      if (sec) map.set(sec, a);
+    });
+    const navIo = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) {
+          navLinks.forEach((l) => l.classList.remove('active'));
+          map.get(en.target)?.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-32% 0px -55% 0px' });
+    map.forEach((_, sec) => navIo.observe(sec));
+  }
 }
 
 /* ---------------- Arranque ---------------- */
 export function bootInvitation({ mode = 'presencial', basePath = './' } = {}) {
   const player = createSongPlayer(basePath);
-  initAudioDock(player);
+  initAudioControls(player);
   initEnvelope(player);
   initCountdown(mode);
   initCalendar(mode);
@@ -372,5 +490,5 @@ export function bootInvitation({ mode = 'presencial', basePath = './' } = {}) {
   initBankAndCopy();
   if (mode === 'presencial') initWhatsappRsvp();
   if (mode === 'zoom') initZoomCard();
-  initReveal();
+  initScrollChoreography();
 }
